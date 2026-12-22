@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rescue · Delivery desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <b class="logo"><i data-icon="box"></i>Rescue</b>
+    <span class="divider"></span><span>Delivery operations</span>
+    <span class="space"></span>
+    <span class="live" id="live">Connecting</span>
+    <span class="sandbox">Sandbox</span><b class="avatar">OP</b>
+  </div>
+</header>
+<main class="wrap">
+  <section class="title">
+    <h1>NDR inbox</h1><span class="space"></span>
+    <button id="scorecard">Metrics</button>
+    <button id="handoff"><i data-icon="user"></i><span id="humanCount">Human desk</span></button>
+    <button id="practice" class="primary" hidden><i data-icon="plus"></i>New practice</button>
+  </section>
+  <section id="metrics" aria-label="All shipments"></section>
+  <div class="board">
+    <section class="queue panel">
+      <div class="filters">
+        <div class="row">
+          <h2>Shipments</h2><small id="match"></small><span class="space"></span>
+          <button id="clear" class="link" hidden>Clear</button>
+          <button id="more" aria-expanded="false" aria-controls="advanced"><i data-icon="filter"></i> Filter</button>
+        </div>
+        <label class="search"><i data-icon="search"></i><input type="search" id="q" placeholder="AWB, brand or city" aria-label="Search shipments"></label>
+        <div id="advanced" hidden>
+          <select id="reason" aria-label="Failure reason"></select>
+          <select id="lang" aria-label="Language"></select>
+        </div>
+        <select id="status" aria-label="Shipment status">
+          <option value="">All statuses</option><option>Waiting</option>
+          <option value="Confirm">Confirming</option><option value="Human">Human desk</option>
+          <option>Writing</option><option>Retry</option><option>Resolved</option><option>Opted out</option><option>Closed</option>
+        </select>
+      </div>
+      <div id="list"></div>
+      <div class="pager">
+        <button id="prev" aria-label="Previous page">‹</button>
+        <small id="page"></small>
+        <button id="next" aria-label="Next page">›</button>
+      </div>
+    </section>
+    <section class="chat panel" id="chat">
+      <div class="mobileBar"><button class="link" id="back">‹ Shipments</button></div>
+      <div id="chatHead">Loading shipments…</div>
+      <div id="messages" aria-live="polite"></div>
+      <form id="compose" hidden>
+        <div class="row">
+          <strong id="sender"></strong><span class="space"></span>
+          <button type="button" class="link" id="switch" hidden></button>
+        </div>
+        <div id="quick"></div>
+        <div class="row input" id="entry">
+          <textarea aria-label="Message" id="text" rows="1" maxlength="1200" placeholder="Shared demo · Use fictional details only"></textarea>
+          <select aria-label="Desk template" id="template" hidden></select>
+          <button class="primary" id="send" aria-label="Send message"><i data-icon="send"></i></button>
+        </div>
+      </form>
+    </section>
+    <aside class="panel" id="activity">
+      <button id="returnChat" class="link">‹ Back to chat</button>
+      <div id="details"></div>
+      <div class="timeline"><h2>Activity timeline</h2><div id="events"></div></div>
+    </aside>
+  </div>
+  <p id="error" role="alert"></p>
+</main>
+<dialog id="report" aria-labelledby="reportTitle">
+  <h2 id="reportTitle">Pilot metrics</h2>
+  <p>All reports in this desk, including practice activity.</p>
+  <dl id="stats"></dl>
+  <p>Contact speed includes historical imports with valid attempt times. A rescue records a confirmed change. Final delivery and return rates require carrier scans.</p>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+<dialog id="newChat" aria-labelledby="newTitle">
+  <form id="practiceForm">
+    <h2 id="newTitle">New practice chat</h2>
+    <p>Create a mock shipment to try the customer and desk views. Anyone using this desk can read these chats. Use fictional details only.</p>
+    <label>Failure reason<select id="newReason"></select></label>
+    <label>Customer language<select id="newLang"></select></label>
+    <div class="row">
+      <button id="cancel" type="button">Cancel</button>
+      <button class="primary" id="start">Start chat</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

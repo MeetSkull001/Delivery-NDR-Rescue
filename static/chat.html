@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delivery chat · Rescue</title>
+  <link rel="stylesheet" href="/style.css"><script defer src="/chat.js"></script>
+</head>
+<body class="customerPage">
+<main class="panel">
+  <header id="chatHead"><h2 id="brand">Delivery chat</h2><span>Rescue · Sandbox chat</span></header>
+  <div id="messages" aria-live="polite"></div>
+  <form id="compose">
+    <div class="row input" id="entry">
+      <textarea id="text" aria-label="Message" rows="2" placeholder="Shared demo · Use fictional details only" required maxlength="1200" disabled></textarea>
+      <button id="send" class="primary" disabled>Send</button>
+    </div>
+    <div class="row"><small id="note" role="status">Loading chat…</small><button type="button" id="stop" hidden>Send STOP</button></div>
+  </form>
+</main>
+</body></html>

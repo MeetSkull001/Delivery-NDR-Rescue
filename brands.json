@@ -1,0 +1,9 @@
+{
+  "default": {
+    "tone": "neutral",
+    "languages": ["en", "hi", "hinglish", "ta"],
+    "actions": ["reattempt", "address_update", "prepaid", "rto"]
+  },
+  "Wakefit": {"tone": "warm"},
+  "Sample Shop": {"tone": "warm", "languages": ["en", "hi"], "actions": ["reattempt", "rto"]}
+}
